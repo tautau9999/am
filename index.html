@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>GIWA PUMP</title>
+<style>
+:root{color-scheme:light dark;--bg:#f3f6f4;--fg:#10231c;--card:#fff;--line:#bfd0c8;--go:#0b7a55}
+@media(prefers-color-scheme:dark){:root{--bg:#0f1d18;--fg:#e4f1eb;--card:#172a23;--line:#355247;--go:#35b98a}}
+body{margin:0 auto;max-width:44rem;padding:1rem;background:var(--bg);color:var(--fg);font:16px/1.5 system-ui}
+h1{font-size:2.4rem;margin:.2rem 0}section{border-top:2px solid var(--line);padding:1rem 0}
+input,select,button{font:inherit;padding:.5rem;margin:.25rem 0;border:1px solid var(--line);border-radius:4px;background:var(--card);color:var(--fg);max-width:100%}
+input:not([type=checkbox]),select{width:100%;box-sizing:border-box}button{cursor:pointer;border-color:var(--go)}button:disabled{opacity:.45}
+#plan{position:sticky;bottom:0;background:var(--card);border:2px solid var(--go);padding:1rem;max-height:60vh;overflow:auto}
+pre{white-space:pre-wrap;word-break:break-all;font-size:.85rem}
+</style></head><body>
+<h1>GIWA PUMP</h1><p>Token launchpad on GIWA Sepolia testnet (chain 91342).</p>
+<button id="connect">Connect wallet</button> <span id="who"></span>
+<section><h2>Create a token</h2>
+<p>Preferred fee: 1.5% curve trading fee. Load the launch Configs to pick the closest one.</p>
+<button id="load">Load fee presets</button><select id="config"><option value="">Choose a Config</option></select><p id="feeNote"></p>
+<input id="name" placeholder="Token name"><input id="symbol" placeholder="Symbol"><input id="uri" placeholder="Metadata URI (ipfs://…)">
+<button id="create">Preview creation</button></section>
+<section><h2>Trade and graduation</h2>
+<button id="list">Load recent curves</button><select id="curves"><option value="">Choose a curve</option></select>
+<input id="curve" placeholder="Curve address">
+<input id="wrapAmt" placeholder="ETH to wrap into WETH"><button id="wrap">Preview wrap</button>
+<select id="side"><option value="buy">Buy with WETH</option><option value="sell">Sell token</option></select>
+<input id="amount" placeholder="Amount you pay"><input id="slip" value="50" aria-label="Slippage in basis points">
+<small>Slippage in basis points (50 = 0.5%)</small><br><button id="trade">Get quote and preview</button></section>
+<section><h2>Graduation</h2><button id="status">Refresh status</button> <button id="migrate">Preview migration</button><pre id="grad">Enter a curve address above.</pre></section>
+<div id="plan" hidden><h2 id="title"></h2><pre id="rows"></pre>
+<label><input type="checkbox" id="ok"> I reviewed this plan and its fees</label><br>
+<button id="confirm" disabled>Confirm and sign in wallet</button> <button id="cancel">Cancel</button></div>
+<pre id="log" role="status"></pre>
+<script type="module" src="/src/main.ts"></script></body></html>

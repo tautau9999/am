@@ -1,0 +1,21 @@
+{
+  "name": "giwa-pump",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": "24.x"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "check:sdk": "node scripts/check-sdk.mjs"
+  },
+  "dependencies": {
+    "@ammora-protocol/sdk": "0.4.4",
+    "viem": "2.55.18"
+  },
+  "devDependencies": {
+    "typescript": "5.7.3",
+    "vite": "6.0.7"
+  }
+}
