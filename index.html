@@ -1,32 +1,91 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>GIWA PUMP</title>
-<style>
-:root{color-scheme:light dark;--bg:#f3f6f4;--fg:#10231c;--card:#fff;--line:#bfd0c8;--go:#0b7a55}
-@media(prefers-color-scheme:dark){:root{--bg:#0f1d18;--fg:#e4f1eb;--card:#172a23;--line:#355247;--go:#35b98a}}
-body{margin:0 auto;max-width:44rem;padding:1rem;background:var(--bg);color:var(--fg);font:16px/1.5 system-ui}
-h1{font-size:2.4rem;margin:.2rem 0}section{border-top:2px solid var(--line);padding:1rem 0}
-input,select,button{font:inherit;padding:.5rem;margin:.25rem 0;border:1px solid var(--line);border-radius:4px;background:var(--card);color:var(--fg);max-width:100%}
-input:not([type=checkbox]),select{width:100%;box-sizing:border-box}button{cursor:pointer;border-color:var(--go)}button:disabled{opacity:.45}
-#plan{position:sticky;bottom:0;background:var(--card);border:2px solid var(--go);padding:1rem;max-height:60vh;overflow:auto}
-pre{white-space:pre-wrap;word-break:break-all;font-size:.85rem}
-</style></head><body>
-<h1>GIWA PUMP</h1><p>Token launchpad on GIWA Sepolia testnet (chain 91342).</p>
-<button id="connect">Connect wallet</button> <span id="who"></span>
-<section><h2>Create a token</h2>
-<p>Preferred fee: 1.5% curve trading fee. Load the launch Configs to pick the closest one.</p>
-<button id="load">Load fee presets</button><select id="config"><option value="">Choose a Config</option></select><p id="feeNote"></p>
-<input id="name" placeholder="Token name"><input id="symbol" placeholder="Symbol"><input id="uri" placeholder="Metadata URI (ipfs://…)">
-<button id="create">Preview creation</button></section>
-<section><h2>Trade and graduation</h2>
-<button id="list">Load recent curves</button><select id="curves"><option value="">Choose a curve</option></select>
-<input id="curve" placeholder="Curve address">
-<input id="wrapAmt" placeholder="ETH to wrap into WETH"><button id="wrap">Preview wrap</button>
-<select id="side"><option value="buy">Buy with WETH</option><option value="sell">Sell token</option></select>
-<input id="amount" placeholder="Amount you pay"><input id="slip" value="50" aria-label="Slippage in basis points">
-<small>Slippage in basis points (50 = 0.5%)</small><br><button id="trade">Get quote and preview</button></section>
-<section><h2>Graduation</h2><button id="status">Refresh status</button> <button id="migrate">Preview migration</button><pre id="grad">Enter a curve address above.</pre></section>
-<div id="plan" hidden><h2 id="title"></h2><pre id="rows"></pre>
-<label><input type="checkbox" id="ok"> I reviewed this plan and its fees</label><br>
-<button id="confirm" disabled>Confirm and sign in wallet</button> <button id="cancel">Cancel</button></div>
-<pre id="log" role="status"></pre>
-<script type="module" src="/src/main.ts"></script></body></html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>GIWA PUMP</title>
+    <style>
+      body { font-family: system-ui, sans-serif; background: #0b111e; color: #f8fafc; max-width: 600px; margin: 0 auto; padding: 14px; }
+      section { background: #151f32; padding: 14px; border-radius: 10px; margin-bottom: 14px; border: 1px solid #2a3954; }
+      h1 { font-size: 22px; margin: 0 0 4px 0; }
+      h2 { font-size: 16px; margin: 0 0 10px 0; color: #38bdf8; }
+      input, select, button { width: 100%; padding: 12px; margin: 6px 0; border-radius: 8px; border: 1px solid #334155; background: #0f172a; color: #fff; box-sizing: border-box; font-size: 15px; }
+      button { background: #10b981; color: #022c22; border: none; font-weight: bold; cursor: pointer; }
+      button:disabled { background: #475569; color: #94a3b8; }
+      .row { display: flex; gap: 8px; }
+      .note { font-size: 13px; color: #94a3b8; margin: 4px 0; word-break: break-all; }
+      pre { background: #020617; padding: 10px; border-radius: 6px; font-size: 12px; white-space: pre-wrap; word-break: break-all; max-height: 140px; overflow-y: auto; border: 1px solid #1e293b; }
+      label.check { display: flex; align-items: center; gap: 8px; margin: 10px 0; font-size: 14px; }
+      label.check input { width: 20px; height: 20px; }
+    </style>
+  </head>
+  <body>
+    <h1>GIWA PUMP</h1>
+    <p class="note">GIWA Sepolia Testnet (Chain ID: 91342)</p>
+
+    <section style="border-color: #38bdf8;">
+      <div class="row">
+        <button id="connect">1. Connect Wallet</button>
+        <button id="load" style="background: #3b82f6; color: #fff;">2. Load Configs</button>
+      </div>
+      <div id="who" class="note" style="color: #4ade80; font-weight: bold;">Chưa kết nối ví</div>
+      <pre id="log">Trạng thái: Sẵn sàng.</pre>
+    </section>
+
+    <section id="plan" hidden style="border-color: #f59e0b; background: #1e1b18;">
+      <h2 id="title" style="color: #fbbf24;">Xác nhận giao dịch</h2>
+      <pre id="rows"></pre>
+      <label class="check">
+        <input type="checkbox" id="ok" />
+        <span>Tôi đồng ý với thông số và phí trên</span>
+      </label>
+      <div class="row">
+        <button id="confirm" disabled style="background: #22c55e;">Ký & Gửi Ví</button>
+        <button id="cancel" style="background: #ef4444; color: #fff;">Hủy</button>
+      </div>
+    </section>
+
+    <section>
+      <h2>3. Tạo Token Mới (Create)</h2>
+      <select id="config"><option value="">-- Bấm Load Configs ở trên --</option></select>
+      <div id="feeNote" class="note"></div>
+      <input id="name" placeholder="Tên Token (VD: Giwa Cat)" />
+      <input id="symbol" placeholder="Ký hiệu (VD: GCAT)" />
+      <input id="uri" placeholder="Metadata URI" value="https://example.com" />
+      <button id="create">Tạo Token</button>
+    </section>
+
+    <section>
+      <h2>4. Đổi ETH sang WETH (Bắt buộc để mua)</h2>
+      <div class="row">
+        <input id="wrapAmt" placeholder="Số ETH (VD: 0.01)" value="0.01" />
+        <button id="wrap">Wrap ETH</button>
+      </div>
+    </section>
+
+    <section>
+      <h2>5. Mua / Bán Token (Trade)</h2>
+      <div class="row">
+        <select id="curves"><option value="">-- Chọn token có sẵn --</option></select>
+        <button id="list" style="width: 45%; background: #3b82f6; color: #fff;">Tìm Token</button>
+      </div>
+      <input id="curve" placeholder="Địa chỉ Bonding Curve (0x...)" />
+      <div class="row">
+        <select id="side" style="width: 40%;">
+          <option value="buy">Mua (Buy)</option>
+          <option value="sell">Bán (Sell)</option>
+        </select>
+        <input id="amount" placeholder="Số lượng" value="0.005" />
+      </div>
+      <input id="slip" placeholder="Slippage bps (300 = 3%)" value="300" />
+      <div class="row">
+        <button id="trade">Đặt Lệnh</button>
+        <button id="status" style="background: #64748b; color: #fff;">Check</button>
+        <button id="migrate" style="background: #8b5cf6; color: #fff;">Migrate</button>
+      </div>
+      <pre id="grad"></pre>
+    </section>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
